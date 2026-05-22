@@ -1,0 +1,43 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Adventures with the Gold Ave. crew." } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title} | Gold Ave. Ventures</title>
+  </head>
+  <body class="bg-stone-950 text-stone-100 min-h-screen font-sans antialiased">
+    <header class="border-b border-stone-800">
+      <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="text-amber-400 font-bold text-lg tracking-wide hover:text-amber-300 transition-colors">
+          Gold Ave. Ventures
+        </a>
+        <a href="/" class="text-stone-400 text-sm hover:text-stone-200 transition-colors">
+          All Trips
+        </a>
+      </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-stone-800 mt-24">
+      <div class="max-w-4xl mx-auto px-6 py-8 text-center text-stone-600 text-sm">
+        Gold Ave. Ventures &mdash; for the crew
+      </div>
+    </footer>
+  </body>
+</html>

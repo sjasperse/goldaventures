@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const allTrips = await getCollection("trips");
+const published = allTrips.filter((t) => t.data.status !== "planning");
+const planning = allTrips.filter((t) => t.data.status === "planning");
+---
+
+<BaseLayout title="Home">
+  <section class="mb-16">
+    <h1 class="text-5xl font-bold text-stone-100 mb-4">Gold Ave. Ventures</h1>
+    <p class="text-stone-400 text-lg max-w-xl">
+      Adventures with the Gold Ave. crew. We go places, we do things, we make memories.
+    </p>
+  </section>
+
+  {published.length > 0 && (
+    <section>
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-6">Our Trips</h2>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {published.map((trip) => (
+          <li>
+            <a
+              href={`/trips/${trip.id}`}
+              class="group block rounded-xl border border-stone-800 bg-stone-900 p-6 hover:border-amber-400/40 hover:bg-stone-800 transition-all duration-200"
+            >
+              <p class="text-amber-400 text-xs font-medium uppercase tracking-widest mb-1">
+                {trip.data.dates}
+              </p>
+              <h3 class="text-stone-100 font-semibold text-lg mb-1 group-hover:text-white transition-colors">
+                {trip.data.title}
+              </h3>
+              <p class="text-stone-500 text-sm">{trip.data.location}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {published.length === 0 && (
+    <section class="text-center py-24">
+      <p class="text-stone-500 text-lg">Adventures incoming. Check back soon.</p>
+    </section>
+  )}
+
+  {planning.length > 0 && (
+    <section class="mt-16 p-6 rounded-xl border border-dashed border-stone-800">
+      <p class="text-stone-500 text-sm">
+        Something is brewing... stay tuned.
+      </p>
+    </section>
+  )}
+</BaseLayout>
